@@ -1,16 +1,19 @@
-const express = require("express");
+import express from 'express';
+import userRoutes from './routes/user.routes.js';
 
 const app = express();
 
-// Middleware para poder leer JSON en requests (POST/PUT)
 app.use(express.json());
 
-// Endpoint de prueba
-app.get("/health", (req, res) => {
-  res.json({ ok: true, message: "API Color-Cards funcionando" });
+app.get('/health', (req, res) => {
+  res.json({
+    ok: true,
+    message: 'API Color-Cards funcionando'
+  });
 });
 
-// Puerto donde va a escuchar el servidor
+app.use('/api/users', userRoutes);
+
 const PORT = 3001;
 
 app.listen(PORT, () => {
